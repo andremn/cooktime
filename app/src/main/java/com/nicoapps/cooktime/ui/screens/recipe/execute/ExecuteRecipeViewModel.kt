@@ -40,6 +40,21 @@ class ExecuteRecipeViewModel @Inject constructor(
         KEY_CHECKED_INSTRUCTIONS,
         LongArray(0)
     )
+    private val isIngredientsPanelExpanded = savedStateHandle.getMutableStateFlow(
+        KEY_INGREDIENTS_PANEL_EXPANDED,
+        true
+    )
+    private val hideUsedIngredients = savedStateHandle.getMutableStateFlow(
+        KEY_HIDE_USED_INGREDIENTS,
+        false
+    )
+    private val keepScreenOn = savedStateHandle.getMutableStateFlow(KEY_KEEP_SCREEN_ON, false)
+    private val displayOptions = combine(
+        isIngredientsPanelExpanded,
+        hideUsedIngredients,
+        keepScreenOn,
+        ::DisplayOptions
+    )
     private val uiState = MutableStateFlow(ExecuteRecipeUiState())
 
     private val recipe = recipeRepository.findById(recipeId)
@@ -53,12 +68,14 @@ class ExecuteRecipeViewModel @Inject constructor(
         recipe,
         checkedIngredientIds,
         checkedInstructionIds,
+        displayOptions,
         uiState
-    ) { recipe, checkedIngredientIds, checkedInstructionIds, uiState ->
+    ) { recipe, checkedIngredientIds, checkedInstructionIds, displayOptions, uiState ->
         createScreenState(
             recipe = recipe,
             checkedIngredientIds = checkedIngredientIds.toSet(),
             checkedInstructionIds = checkedInstructionIds.toSet(),
+            displayOptions = displayOptions,
             uiState = uiState
         )
     }.stateIn(
@@ -68,6 +85,11 @@ class ExecuteRecipeViewModel @Inject constructor(
             recipe = null,
             checkedIngredientIds = emptySet(),
             checkedInstructionIds = emptySet(),
+            displayOptions = DisplayOptions(
+                isIngredientsPanelExpanded = isIngredientsPanelExpanded.value,
+                hideUsedIngredients = hideUsedIngredients.value,
+                keepScreenOn = keepScreenOn.value
+            ),
             uiState = uiState.value
         )
     )
@@ -85,6 +107,17 @@ class ExecuteRecipeViewModel @Inject constructor(
     fun onReset() {
         checkedIngredientIds.value = LongArray(0)
         checkedInstructionIds.value = LongArray(0)
+    }
+
+    fun onIngredientsPanelToggled() =
+        isIngredientsPanelExpanded.update { !it }
+
+    fun onHideUsedIngredientsChanged(hide: Boolean) {
+        hideUsedIngredients.value = hide
+    }
+
+    fun onKeepScreenOnChanged(keepOn: Boolean) {
+        keepScreenOn.value = keepOn
     }
 
     fun onBackPressed() =
@@ -150,6 +183,7 @@ class ExecuteRecipeViewModel @Inject constructor(
         recipe: Recipe?,
         checkedIngredientIds: Set<Long>,
         checkedInstructionIds: Set<Long>,
+        displayOptions: DisplayOptions,
         uiState: ExecuteRecipeUiState
     ) =
         ExecuteRecipeScreenState(
@@ -167,11 +201,20 @@ class ExecuteRecipeViewModel @Inject constructor(
                     isChecked = instruction.id in checkedInstructionIds
                 )
             },
+            isIngredientsPanelExpanded = displayOptions.isIngredientsPanelExpanded,
+            hideUsedIngredients = displayOptions.hideUsedIngredients,
+            keepScreenOn = displayOptions.keepScreenOn,
             isSaveExecutionDialogOpen = uiState.isSaveExecutionDialogOpen,
             isSaving = uiState.isSaving,
             isExecutionSaved = uiState.isExecutionSaved,
             errorMessageResourceId = uiState.errorMessageResourceId
         )
+
+    private data class DisplayOptions(
+        val isIngredientsPanelExpanded: Boolean,
+        val hideUsedIngredients: Boolean,
+        val keepScreenOn: Boolean
+    )
 
     private data class ExecuteRecipeUiState(
         val isSaveExecutionDialogOpen: Boolean = false,
@@ -183,6 +226,9 @@ class ExecuteRecipeViewModel @Inject constructor(
     private companion object {
         private const val KEY_CHECKED_INGREDIENTS = "checkedIngredientIds"
         private const val KEY_CHECKED_INSTRUCTIONS = "checkedInstructionIds"
+        private const val KEY_INGREDIENTS_PANEL_EXPANDED = "ingredientsPanelExpanded"
+        private const val KEY_HIDE_USED_INGREDIENTS = "hideUsedIngredients"
+        private const val KEY_KEEP_SCREEN_ON = "keepScreenOn"
         private const val TIMEOUT_MILLIS = 5_000L
     }
 }

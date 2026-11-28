@@ -53,7 +53,21 @@
     <string name="cd_remove_instruction">Remove step %1$d</string>
     <string name="cd_add_instruction">Add step</string>
     <string name="cd_uncheck_all">Uncheck all items</string>
-    <string name="cd_timer">Timer</string>
+    <string name="cd_keep_screen_on">Keep the screen on</string>
+    <string name="cd_collapse_ingredients">Collapse ingredients</string>
+    <string name="cd_expand_ingredients">Expand ingredients</string>
+    <plurals name="execute_recipe_ingredients_used">
+        <item quantity="one">%1$d of %2$d used</item>
+        <item quantity="other">%1$d of %2$d used</item>
+    </plurals>
+    <string name="execute_recipe_ingredients_all_used">All used</string>
+    <string name="execute_recipe_ingredients_remaining">Remaining: %1$s</string>
+    <string name="execute_recipe_no_ingredients_left">All ingredients have been used.</string>
+    <string name="execute_recipe_hide_used_ingredients">Hide the used ones</string>
+    <string name="execute_recipe_step_progress">Step %1$d of %2$d</string>
+    <string name="execute_recipe_steps_done">Done</string>
+    <string name="execute_recipe_keep_screen_on_enabled">The screen will stay on while the recipe is open</string>
+    <string name="execute_recipe_keep_screen_on_disabled">The screen will turn off as usual again</string>
     <string name="cd_finish_recipe">Finish recipe</string>
     <string name="new_recipe_add_ingredient_button">+ Add ingredient</string>
     <string name="home_recipe_deleted_message">Recipe deleted</string>

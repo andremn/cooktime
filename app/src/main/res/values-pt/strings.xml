@@ -53,7 +53,22 @@
     <string name="cd_remove_instruction">Remover passo %1$d</string>
     <string name="cd_add_instruction">Adicionar passo</string>
     <string name="cd_uncheck_all">Desmarcar todos os itens</string>
-    <string name="cd_timer">Temporizador</string>
+    <string name="cd_keep_screen_on">Manter a tela acesa</string>
+    <string name="cd_collapse_ingredients">Recolher ingredientes</string>
+    <string name="cd_expand_ingredients">Expandir ingredientes</string>
+    <plurals name="execute_recipe_ingredients_used">
+        <item quantity="one">%1$d de %2$d usado</item>
+        <item quantity="many">%1$d de %2$d usados</item>
+        <item quantity="other">%1$d de %2$d usados</item>
+    </plurals>
+    <string name="execute_recipe_ingredients_all_used">Todos usados</string>
+    <string name="execute_recipe_ingredients_remaining">Faltam: %1$s</string>
+    <string name="execute_recipe_no_ingredients_left">Todos os ingredientes já foram usados.</string>
+    <string name="execute_recipe_hide_used_ingredients">Esconder os já usados</string>
+    <string name="execute_recipe_step_progress">Passo %1$d de %2$d</string>
+    <string name="execute_recipe_steps_done">Concluído</string>
+    <string name="execute_recipe_keep_screen_on_enabled">A tela vai ficar acesa enquanto a receita estiver aberta</string>
+    <string name="execute_recipe_keep_screen_on_disabled">A tela volta a apagar normalmente</string>
     <string name="cd_finish_recipe">Concluir receita</string>
     <string name="new_recipe_add_ingredient_button">+ Adicionar ingrediente</string>
     <string name="home_recipe_deleted_message">Receita deletada</string>
